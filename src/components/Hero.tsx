@@ -22,13 +22,16 @@ const Hero = () => {
               <span className="relative w-2 h-2 rounded-full bg-emerald-400">
                 <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping"></span>
               </span>
-              Available for work
+              Open to opportunities from 2028
             </div>
           </div>
-          <h2 className="headline-1 max-w-[15ch] sm:max-w-[20ch] lg:max-w-[15ch] mt-5 mb-8 lg:mb-10">
-            Creating Robust and Scalable Full-Stack Web Applications Using
-            JavaScript & TypeScript
+          <h2 className="headline-1 max-w-[15ch] sm:max-w-[20ch] lg:max-w-[15ch] mt-5 mb-4 lg:mb-6">
+            Fullstack Engineer — Angular · Node.js · AWS
           </h2>
+          <p className="text-zinc-400 mb-8 lg:mb-10 max-w-[40ch] md:text-lg">
+            Fullstack engineer with 5 years of experience, specialized in
+            Angular and Node.js. From architecture to production on AWS.
+          </p>
           <div className="flex items-center gap-3">
             <ButtonPrimary
               label="Download CV"
@@ -40,47 +43,6 @@ const Hero = () => {
               label="Scroll down"
               icon="arrow_downward"
             ></ButtonOutline>
-          </div>
-          <div className="flex flex-col pt-8 gap-3">
-            <div className="flex flex-row">
-              <a
-                target="_blank"
-                className="w-10 h-10 grid place-items-center 
-             ring-inset ring-2 ring-zinc-50/50 rounded-lg 
-             hover:bg-zinc-50 hover:text-zinc-950 active:bg-zinc-50/50"
-              >
-                <span className="material-symbols-rounded">mail</span>
-              </a>
-              <p className="m-2 md:text-lg md:max-w-[80ch]">
-                aymendamak2@gmail.com
-              </p>
-            </div>
-            <div className="flex flex-row">
-              <a
-                target="_blank"
-                className="w-10 h-10 grid place-items-center 
-             ring-inset ring-2 ring-zinc-50/50 rounded-lg 
-             hover:bg-zinc-50 hover:text-zinc-950 active:bg-zinc-50/50"
-              >
-                <span className="material-symbols-rounded">phone</span>
-              </a>
-              <p className="m-2 md:text-lg md:max-w-[80ch]">
-                +33 06 19 49 68 67
-              </p>
-            </div>
-            <div className="flex flex-row">
-              <a
-                target="_blank"
-                className="w-10 h-10 grid place-items-center 
-             ring-inset ring-2 ring-zinc-50/50 rounded-lg 
-             hover:bg-zinc-50 hover:text-zinc-950 active:bg-zinc-50/50"
-              >
-                <span className="material-symbols-rounded">location_on</span>
-              </a>
-              <p className="m-2 md:text-lg md:max-w-[80ch]">
-                Marseille, France
-              </p>
-            </div>
           </div>
         </div>
         <div className="hidden lg:block">

@@ -79,14 +79,14 @@ const Contact = () => {
       <div className="container lg:grid lg:grid-cols-2 lg:items-stretch">
         <div className="mb-12 lg:mb-0 lg:flex lg:flex-col">
           <h2 className="headline-2 lg:max-w-[12ch] reveal-up">
-            Contact me for collaboration
+            Let&apos;s work together
           </h2>
           <p
-            className="text-zinc-400 mt-3 mb-8 
+            className="text-zinc-400 mt-3 mb-8
           max-w-[50ch] lg:max-w-[30ch] reveal-up"
           >
-            Reach out today to discuss your project needs and start
-            collaborating on something amazing!
+            A freelance mission, a technical question, or just a quick chat?
+            I&apos;m available.
           </p>
           <div className="flex items-center gap-2 mt-auto">
             {socialLinks.map(({ href, icon }, key) => (

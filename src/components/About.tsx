@@ -1,11 +1,11 @@
 const aboutItems = [
   {
-    label: "Personnel Project done",
-    number: 5,
+    label: "SaaS Products in development",
+    number: 2,
   },
   {
     label: "Years of experience",
-    number: 4,
+    number: 5,
   },
 ];
 
@@ -15,16 +15,16 @@ const About = () => {
       <div className="container">
         <div className="bg-zinc-800/50 p-7 rounded-2xl md:p-12 reveal-up">
           <p className="text-zinc-300 mb-4 md:mb-8 md:text-xl md:max-w-[80ch]">
-            Welcome! I&apos;m DAMAK Aymen, a seasoned full-stack web developer
-            with 4 years of experience in crafting robust and dynamic web
-            applications. My expertise lies in harnessing the power of Angular,
-            React.js, and Node.js to build seamless, user-centric digital
-            experiences. I am passionate about creating high-quality, scalable
-            solutions that not only meet business needs but also enhance user
-            satisfaction.
+            Fullstack engineer with 5 years of experience, specialized in
+            Angular and Node.js.
             <br />
-            By leveraging TypeScript alongside JavaScript, I ensure that my code
-            is not only efficient but also maintainable and easy to understand.
+            I work autonomously on end-to-end web projects — from architecture
+            to production deployment on AWS.
+            <br />
+            Currently employed full-time, I&apos;m building two SaaS products
+            (SWAY and Flowra) to deepen my product engineering expertise.
+            <br />
+            Available for freelance from mid-2028.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 md:gap-7">

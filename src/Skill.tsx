@@ -2,7 +2,7 @@ import SkillCard from "./components/SkillCard";
 
 type Skill = {
   category: string;
-  imgSrc: string;
+  imgSrc?: string;
   label: string;
 };
 
@@ -17,7 +17,6 @@ const skills: Skill[] = [
     imgSrc: "/images/typescript.svg",
     label: "TypeScript",
   },
-  { category: "Frontend", imgSrc: "/images/react.svg", label: "React" },
   { category: "Frontend", imgSrc: "/images/angular.svg", label: "Angular" },
   {
     category: "Frontend",
@@ -26,34 +25,43 @@ const skills: Skill[] = [
   },
   { category: "Backend", imgSrc: "/images/nodejs.svg", label: "Node.js" },
   { category: "Backend", imgSrc: "/images/expressjs.svg", label: "Express.js" },
-  { category: "Databases", imgSrc: "/images/sql.svg", label: "SQL" },
   {
     category: "Databases",
-    imgSrc: "/images/mySQL.svg",
-    label: "MongoDB / MySQL",
+    imgSrc: "/images/postgresql.svg",
+    label: "PostgreSQL",
   },
-  { category: "Databases", imgSrc: "/images/prisma.svg", label: "Prisma" },
-  { category: "Tools", imgSrc: "/images/postman.svg", label: "Postman" },
+  {
+    category: "Cloud & DevOps",
+    imgSrc: "/images/aws.svg",
+    label: "AWS",
+  },
+  {
+    category: "Cloud & DevOps",
+    imgSrc: "/images/github-actions.svg",
+    label: "GitHub Actions",
+  },
+  {
+    category: "Cloud & DevOps",
+    imgSrc: "/images/render.svg",
+    label: "Render",
+  },
+  {
+    category: "Cloud & DevOps",
+    imgSrc: "/images/supabase.svg",
+    label: "Supabase",
+  },
+  { category: "Cloud & DevOps", imgSrc: "/images/docker.svg", label: "Docker" },
   { category: "Tools", imgSrc: "/images/git.svg", label: "Git" },
-  { category: "Tools", imgSrc: "/images/jenkins-logo.png", label: "Jenkins" },
-  { category: "Testing", imgSrc: "/images/jest.svg", label: "Jest" },
-  {
-    category: "Security",
-    imgSrc: "/images/owasp-logo.png ",
-    label: "OWASP Security",
-  },
-  {
-    category: "Development Tools",
-    imgSrc: "/images/vs-code.svg",
-    label: "VS Code",
-  },
 ];
 
-const groupedSkills = skills.reduce((acc, skill) => {
-  acc[skill.category] = acc[skill.category] || [];
-  acc[skill.category].push(skill);
-  return acc;
-}, {} as Record<string, Skill[]>);
+const groupedSkills = skills.reduce(
+  (acc, skill) => {
+    acc[skill.category] = acc[skill.category] || [];
+    acc[skill.category].push(skill);
+    return acc;
+  },
+  {} as Record<string, Skill[]>,
+);
 
 const Skill = () => {
   return (

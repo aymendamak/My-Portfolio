@@ -1,48 +1,44 @@
 import ProjectCard from "./ProjectCard";
 
-const works = [
+type Work = {
+  imgSrc: string;
+  title: string;
+  description: string;
+  tags: string[];
+  badge: string;
+  projectLink?: string[];
+};
+
+const works: Work[] = [
   {
-    imgSrc: "/images/todo-app.png",
-    title: "To Do App",
-    tags: ["ReactJS", "Vite", "TypeScript", "TailWindCSS"],
-    projectLink: ["https://todo-app-rho-opal-82.vercel.app/"],
-  },
-  {
-    imgSrc: "/images/book-library-home.png",
-    title: "Book Library",
+    imgSrc: "/images/project-1.jpg",
+    title: "SWAY — Investment Tracker",
+    description:
+      "SaaS application for tracking personal investments. Interactive dashboard, portfolio management, real-time data. Deployed on AWS CloudFront + Render + Supabase.",
     tags: [
-      "Angular 19",
-      "NodeJs / Express Js",
+      "Angular",
+      "Node.js",
       "TypeScript",
-      "TailWindCSS",
-      "DaisyUI",
-      "JWT",
-      "Prisma ORM",
-      "Jest",
+      "Supabase",
+      "AWS CloudFront",
+      "GitHub Actions",
     ],
-    projectLink: [
-      "https://github.com/aymendamak/books-cs",
-      "https://github.com/aymendamak/books-api",
-    ],
+    badge: "🚧 In staging",
   },
   {
-    imgSrc: "/images/students-list.png",
-    title: "Students List",
+    imgSrc: "/images/project-2.jpg",
+    title: "Flowra — Project Management Tool",
+    description:
+      "Jira-like project management tool built from scratch. Ticket management, Kanban boards, team collaboration.",
     tags: [
-      "React JS",
-      "NodeJs / Express Js",
+      "Angular",
+      "Node.js",
       "TypeScript",
-      "TailWindCSS",
-      "DaisyUI",
-      "Prisma ORM",
+      "Supabase",
+      "Render",
+      "GitHub Actions",
     ],
-    projectLink: ["https://github.com/aymendamak/students-crud"],
-  },
-  {
-    imgSrc: "/images/real-estate-mobile-app.jpg",
-    title: "Real Estate Mobile App",
-    tags: ["React Native", "TypeScript", "TailWindCSS", "NativeWind", "Expo"],
-    projectLink: ["https://github.com/aymendamak/real-estate-mobile-cs"],
+    badge: "🚧 In development",
   },
 ];
 
@@ -50,19 +46,23 @@ const Work = () => {
   return (
     <section className="section" id="work">
       <div className="container">
-        <h2 className="headline-2 mb-8 reveal-up">My portfolio highlights</h2>
+        <h2 className="headline-2 mb-8 reveal-up">Featured Projects</h2>
 
         <div className="grid gap-x-4 gap-y-5 grid-cols-[repeat(auto-fill,_minmax(280px,_1fr))]">
-          {works.map(({ imgSrc, title, tags, projectLink }, key) => (
-            <ProjectCard
-              key={key}
-              imgSrc={imgSrc}
-              title={title}
-              tags={tags}
-              projectLink={projectLink}
-              classes="reveal-up"
-            />
-          ))}
+          {works.map(
+            ({ imgSrc, title, description, tags, projectLink, badge }, key) => (
+              <ProjectCard
+                key={key}
+                imgSrc={imgSrc}
+                title={title}
+                description={description}
+                tags={tags}
+                projectLink={projectLink}
+                badge={badge}
+                classes="reveal-up"
+              />
+            )
+          )}
         </div>
       </div>
     </section>
