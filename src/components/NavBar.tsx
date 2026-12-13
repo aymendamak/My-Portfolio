@@ -1,83 +1,87 @@
-import React, { useEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 interface Props {
   navOpen: boolean;
+  onNavigate?: () => void;
 }
 
-const NavBar = ({ navOpen }: Props) => {
+const navItems = [
+  { label: "Home", id: "home" },
+  { label: "About", id: "about" },
+  { label: "Experience", id: "experience" },
+  { label: "Skills", id: "skills" },
+  { label: "Work", id: "work" },
+  { label: "Contact", id: "contact", mobileOnly: true },
+];
+
+const NavBar = ({ navOpen, onNavigate }: Props) => {
+  const [activeId, setActiveId] = useState("home");
   const activeBox = useRef<HTMLDivElement | null>(null);
-  const lastActiveLink = useRef<HTMLAnchorElement | null>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
-  const initActiveBox = () => {
-    if (activeBox && activeBox.current) {
-      activeBox.current.style.top = lastActiveLink?.current?.offsetTop + "px";
-      activeBox.current.style.left = lastActiveLink?.current?.offsetLeft + "px";
-      activeBox.current.style.width =
-        lastActiveLink?.current?.offsetWidth + "px";
-      activeBox.current.style.height =
-        lastActiveLink?.current?.offsetHeight + "px";
+  const moveActiveBox = useCallback(() => {
+    const link = linkRefs.current[activeId];
+    const box = activeBox.current;
+    if (!link || !box) return;
+
+    // Hidden link (e.g. "Contact" on desktop): hide the box instead of
+    // stretching it to a 0x0 rect.
+    if (link.offsetWidth === 0) {
+      box.style.opacity = "0";
+      return;
     }
-  };
+    box.style.opacity = "1";
+    box.style.top = `${link.offsetTop}px`;
+    box.style.left = `${link.offsetLeft}px`;
+    box.style.width = `${link.offsetWidth}px`;
+    box.style.height = `${link.offsetHeight}px`;
+  }, [activeId]);
 
-  useEffect(initActiveBox, []);
-  window.addEventListener("resize", initActiveBox);
+  useLayoutEffect(moveActiveBox, [moveActiveBox, navOpen]);
 
-  const activeCurrentLink = (event: any) => {
-    lastActiveLink.current?.classList.remove("active");
-    event.target.classList.add("active");
-    lastActiveLink.current = event?.target;
+  useEffect(() => {
+    window.addEventListener("resize", moveActiveBox);
+    return () => window.removeEventListener("resize", moveActiveBox);
+  }, [moveActiveBox]);
 
-    if (activeBox && activeBox.current) {
-      activeBox.current.style.top = event.target.offsetTop + "px";
-      activeBox.current.style.left = event.target.offsetLeft + "px";
-      activeBox.current.style.width = event.target.offsetWidth + "px";
-      activeBox.current.style.height = event.target.offsetHeight + "px";
-    }
-  };
+  // Scroll spy: highlight the section currently in the middle of the viewport.
+  useEffect(() => {
+    const sections = navItems
+      .map(({ id }) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
 
-  const navItems = [
-    {
-      label: "Home",
-      link: "#home",
-      className: "nav-link active",
-      ref: lastActiveLink,
-    },
-    {
-      label: "About",
-      link: "#about",
-      className: "nav-link",
-    },
-    {
-      label: "Skills",
-      link: "#skills",
-      className: "nav-link",
-    },
-    {
-      label: "Work",
-      link: "#work",
-      className: "nav-link",
-    },
-    // {
-    //   label: "Reviews",
-    //   link: "#reviews",
-    //   className: "nav-link",
-    // },
-    {
-      label: "Contact",
-      link: "#contact",
-      className: "nav-link md:hidden",
-    },
-  ];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        });
+      },
+      { rootMargin: "-50% 0px -50% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <nav className={"navbar " + (navOpen ? "active" : "")}>
-      {navItems.map(({ label, link, className, ref }, key) => (
+      {navItems.map(({ label, id, mobileOnly }) => (
         <a
-          href={link}
-          key={key}
-          ref={ref}
-          className={className}
-          onClick={activeCurrentLink}
+          href={`#${id}`}
+          key={id}
+          ref={(el) => {
+            linkRefs.current[id] = el;
+          }}
+          className={
+            "nav-link" +
+            (activeId === id ? " active" : "") +
+            (mobileOnly ? " md:hidden" : "")
+          }
+          aria-current={activeId === id ? "page" : undefined}
+          onClick={() => {
+            setActiveId(id);
+            onNavigate?.();
+          }}
         >
           {label}
         </a>

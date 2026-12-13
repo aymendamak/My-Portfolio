@@ -83,8 +83,8 @@ const Skill = () => {
                 {category}
               </h3>
               <div className="grid grid-cols-2 gap-3">
-                {skills.map(({ imgSrc, label }, key) => (
-                  <SkillCard key={key} imgSrc={imgSrc} label={label} />
+                {skills.map(({ imgSrc, label }) => (
+                  <SkillCard key={label} imgSrc={imgSrc} label={label} />
                 ))}
               </div>
             </div>

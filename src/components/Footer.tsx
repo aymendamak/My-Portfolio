@@ -10,13 +10,17 @@ const sitemap = [
     href: "#about",
   },
   {
+    label: "Experience",
+    href: "#experience",
+  },
+  {
+    label: "Skills",
+    href: "#skills",
+  },
+  {
     label: "Work",
     href: "#work",
   },
-  // {
-  //   label: "Reviews",
-  //   href: "#reviews",
-  // },
   {
     label: "Contact me",
     href: "#contact",
@@ -32,18 +36,6 @@ const socials = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/aymen-damak-2a5a2277/",
   },
-  // {
-  //   label: "Twitter X",
-  //   href: "https://x.com/codewithsadee_",
-  // },
-  // {
-  //   label: "Instagram",
-  //   href: "https://www.instagram.com/codewithsadee",
-  // },
-  // {
-  //   label: "CodePen",
-  //   href: "https://codepen.io/codewithsadee",
-  // },
 ];
 
 const Footer = () => {
@@ -53,12 +45,12 @@ const Footer = () => {
         <div className="lg:grid lg:grid-cols-2">
           <div className="mb-10">
             <h2 className="headline-1 mb-8 lg:max-w-[12ch] reveal-up">
-              Let&apos;s work together today!
+              Let&apos;s talk.
             </h2>
 
             <ButtonPrimary
               href="mailto:aymendamak2@gmail.com"
-              label="Start Project"
+              label="Say hello"
               icon="chevron_right"
               classes="reveal-up"
             />
@@ -68,8 +60,8 @@ const Footer = () => {
             <div>
               <p className="mb-2 reveal-up">Sitemap</p>
               <ul>
-                {sitemap.map(({ label, href }, key) => (
-                  <li key={key}>
+                {sitemap.map(({ label, href }) => (
+                  <li key={href}>
                     <a
                       href={href}
                       className="block text-sm text-zinc-400 py-1 
@@ -85,13 +77,14 @@ const Footer = () => {
             <div>
               <p className="mb-2 reveal-up">Socials</p>
               <ul>
-                {socials.map(({ label, href }, key) => (
-                  <li key={key}>
+                {socials.map(({ label, href }) => (
+                  <li key={href}>
                     <a
                       href={href}
                       className="block text-sm text-zinc-400 py-1 
                       transition-colors hover:text-zinc-200 reveal-up"
                       target="_blank"
+                      rel="noopener noreferrer"
                     >
                       {label}
                     </a>
@@ -101,22 +94,10 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        {/* <div className="flex items-center justify-between pt-10 mb-8">
-          <a href="/" className="logo reveal-up">
-            <img
-              src="/images/logo.svg"
-              width={40}
-              height={40}
-              alt="Logo"
-              className=""
-            />
-          </a>
-
-          <p className="text-zinc-500 text-sm reveal-up">
-            &copy; 2024{" "}
-            <span className="text-zinc-200">Code With Aymen Damak</span>
-          </p>
-        </div> */}
+        <p className="text-zinc-500 text-sm pt-10 mb-8 reveal-up">
+          &copy; {new Date().getFullYear()}{" "}
+          <span className="text-zinc-200">Aymen Damak</span>
+        </p>
       </div>
     </footer>
   );

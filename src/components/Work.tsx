@@ -1,20 +1,21 @@
-import ProjectCard from "./ProjectCard";
+import ProjectCard, { type ProjectLink } from "./ProjectCard";
 
 type Work = {
-  imgSrc: string;
+  images: string[];
   title: string;
   description: string;
   tags: string[];
-  badge: string;
-  projectLink?: string[];
+  badge?: string;
+  badgeTone?: "live" | "wip";
+  links?: ProjectLink[];
 };
 
 const works: Work[] = [
   {
-    imgSrc: "/images/project-1.jpg",
+    images: ["/images/sway-overview.png", "/images/sway-etfs.png"],
     title: "SWAY — Investment Tracker",
     description:
-      "SaaS application for tracking personal investments. Interactive dashboard, portfolio management, real-time data. Deployed on AWS CloudFront + Render + Supabase.",
+      "SaaS application for tracking personal investments across crypto, stocks and ETFs. Net-worth dashboard, allocation breakdown, per-asset performance and real-time market data. Deployed on AWS CloudFront + Render + Supabase.",
     tags: [
       "Angular",
       "Node.js",
@@ -23,10 +24,11 @@ const works: Work[] = [
       "AWS CloudFront",
       "GitHub Actions",
     ],
-    badge: "🚧 In staging",
+    badge: "🟢 Live in production",
+    badgeTone: "live",
   },
   {
-    imgSrc: "/images/project-2.jpg",
+    images: [],
     title: "Flowra — Project Management Tool",
     description:
       "Jira-like project management tool built from scratch. Ticket management, Kanban boards, team collaboration.",
@@ -48,21 +50,10 @@ const Work = () => {
       <div className="container">
         <h2 className="headline-2 mb-8 reveal-up">Featured Projects</h2>
 
-        <div className="grid gap-x-4 gap-y-5 grid-cols-[repeat(auto-fill,_minmax(280px,_1fr))]">
-          {works.map(
-            ({ imgSrc, title, description, tags, projectLink, badge }, key) => (
-              <ProjectCard
-                key={key}
-                imgSrc={imgSrc}
-                title={title}
-                description={description}
-                tags={tags}
-                projectLink={projectLink}
-                badge={badge}
-                classes="reveal-up"
-              />
-            )
-          )}
+        <div className="grid gap-x-4 gap-y-5 grid-cols-[repeat(auto-fill,_minmax(280px,_1fr))] md:grid-cols-2">
+          {works.map((work) => (
+            <ProjectCard key={work.title} {...work} classes="reveal-up" />
+          ))}
         </div>
       </div>
     </section>

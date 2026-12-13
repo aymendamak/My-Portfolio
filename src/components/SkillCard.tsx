@@ -5,7 +5,7 @@ interface Props {
   classes?: string;
 }
 
-const SkillCard = ({ imgSrc, label, classes }: Props) => {
+const SkillCard = ({ imgSrc, label, classes = "" }: Props) => {
   if (!imgSrc) {
     return (
       <div
@@ -26,7 +26,7 @@ const SkillCard = ({ imgSrc, label, classes }: Props) => {
       <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-zinc-800 shrink-0">
         <img
           src={imgSrc}
-          alt={label}
+          alt=""
           className="w-9 h-9 object-contain transition-transform duration-300 group-hover:scale-105"
         />
       </div>

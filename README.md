@@ -1,50 +1,33 @@
-# React + TypeScript + Vite
+# Aymen Damak — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Aymen Damak, fullstack engineer (Angular · Node.js · AWS) based in Paris.
 
-Currently, two official plugins are available:
+Sections: hero, about, experience, skills, featured projects (SWAY, Flowra) and a contact form.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## Expanding the ESLint configuration
+- React 18 + TypeScript, built with Vite
+- Tailwind CSS
+- GSAP (ScrollTrigger) for scroll reveal animations, Lenis for smooth scrolling
+- Contact form handled by Getform
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Run locally
 
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm install
+npm run dev      # dev server
+npm run build    # type-check + production build into dist/
+npm run preview  # serve the production build
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## Editing content
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+| What | Where |
+| --- | --- |
+| Hero, availability | `src/components/Hero.tsx` |
+| About text | `src/components/About.tsx` |
+| Jobs and education | `src/components/Experience.tsx` |
+| Skills | `src/Skill.tsx` |
+| Projects (screenshots in `public/images/`) | `src/components/Work.tsx` |
+| CV PDFs | `public/CV/` |
+| SEO / social preview tags | `index.html` |
